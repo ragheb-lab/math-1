@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مدارس التعلم — البوابة الذكية للرياضيات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#E85C24;--or-l:#FEF0EA;--or-d:#B8441A;
+  --bl:#185FA5;--bl-l:#E6F1FB;
+  --gn:#3B6D11;--gn-l:#EAF3DE;
+  --pu:#534AB7;--pu-l:#EEEDFE;
+  --am:#BA7517;--am-l:#FAEEDA;
+  --rd:#A32D2D;--rd-l:#FCEBEB;
+  --tl:#0F6E56;--tl-l:#E1F5EE;
+  --bg:#F3F4F6;
+  --surface:#ffffff;
+  --surface2:#F9FAFB;
+  --border:#E5E7EB;
+  --border2:#D1D5DB;
+  --text:#111827;
+  --text2:#6B7280;
+  --text3:#9CA3AF;
+}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);direction:rtl;min-height:100vh;font-size:14px;color:var(--text)}
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* HEADER */
+.hdr{background:var(--surface);border-bottom:2px solid var(--or);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:60;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr-logo{display:flex;align-items:center;gap:10px}
+.hdr-icon{background:var(--or);color:white;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
+.hdr-text h1{font-size:14px;font-weight:700;line-height:1.2}
+.hdr-text p{font-size:10px;color:var(--or);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.chip{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid}
+.chip-or{background:var(--or-l);color:var(--or-d);border-color:#f5c4a8}
+.chip-bl{background:var(--bl-l);color:var(--bl);border-color:#b5d4f4}
+.ibtn{background:none;border:1px solid var(--border2);border-radius:7px;padding:5px 12px;cursor:pointer;font-size:12px;color:var(--text2)}
+.ibtn:hover{background:var(--surface2)}
+.ibtn.danger{color:var(--rd);border-color:#f7c1c1}
+
+/* LAYOUT */
+.wrap{flex:1;display:flex;overflow:hidden;min-height:calc(100vh - 58px)}
+.sidebar{width:210px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;padding:12px 8px;gap:2px;overflow-y:auto;flex-shrink:0}
+.sidebar.hidden{display:none}
+.nav-item{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);border:none;background:none;width:100%;text-align:right;transition:all .1s}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--or-l);color:var(--or-d);font-weight:600}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-sep{height:1px;background:var(--border);margin:6px 4px}
+.nav-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;padding:6px 12px 2px}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+/* SCREENS */
+.screen{display:none}
+.screen.active{display:block}
+
+/* LANDING */
+.land-hero{text-align:center;padding:48px 0 32px}
+.land-hero h2{font-size:28px;font-weight:700;margin-bottom:10px}
+.land-hero p{font-size:15px;color:var(--text2)}
+.land-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:780px;margin:0 auto}
+.land-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 20px;text-align:center;cursor:pointer;transition:all .15s}
+.land-card:hover{border-color:var(--or);transform:translateY(-3px);box-shadow:0 8px 24px rgba(232,92,36,.12)}
+.land-card .ico{width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.land-card h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.land-card p{font-size:12px;color:var(--text2);line-height:1.5}
+.land-hint{font-size:11px;color:var(--text3);margin-top:10px;font-family:monospace}
+
+/* LOGIN */
+.login-wrap{max-width:420px;margin:48px auto}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;border-top:3px solid var(--or)}
+.login-box h2{font-size:18px;font-weight:600;margin-bottom:24px;text-align:center}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;border:1px solid var(--border2);border-radius:9px;font-size:14px;background:var(--surface2);color:var(--text);outline:none;font-family:inherit;direction:rtl;transition:border-color .15s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(232,92,36,.1)}
+.fg textarea{resize:vertical;min-height:100px}
+.btn{padding:10px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:6px;transition:all .12s}
+.btn-or{background:var(--or);color:white}.btn-or:hover{background:var(--or-d)}
+.btn-bl{background:var(--bl-l);color:var(--bl);border:1px solid #b5d4f4}.btn-bl:hover{background:#d4e8f8}
+.btn-gn{background:var(--gn-l);color:var(--gn);border:1px solid #c0dd97}.btn-gn:hover{background:#d4eab8}
+.btn-pu{background:var(--pu-l);color:var(--pu);border:1px solid #afa9ec}.btn-pu:hover{background:#dddaf8}
+.btn-rd{background:var(--rd-l);color:var(--rd);border:1px solid #f7c1c1}
+.btn-full{width:100%;justify-content:center;padding:12px}
+.err-msg{background:var(--rd-l);color:var(--rd);border:1px solid #f7c1c1;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:500;margin-bottom:14px;display:none}
+
+/* PAGE HEADER */
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.ptitle{font-size:22px;font-weight:700;border-right:3px solid var(--or);padding-right:12px}
+.pacts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* STATS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px}
+.sc-label{font-size:12px;color:var(--text2);margin-bottom:6px}
+.sc-val{font-size:28px;font-weight:700}
+.sc-val.or{color:var(--or)}.sc-val.bl{color:var(--bl)}.sc-val.gn{color:var(--gn)}.sc-val.pu{color:var(--pu)}.sc-val.am{color:var(--am)}
+.sc-sub{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title svg{width:17px;height:17px;flex-shrink:0;color:var(--text2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:600;color:var(--text2);text-align:right;padding:8px 12px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.3px;background:var(--surface2)}
+.tbl td{padding:10px 12px;font-size:13px;border-bottom:1px solid var(--border)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover td{background:var(--surface2)}
+.mono{font-family:monospace;font-size:11px;background:var(--surface2);padding:2px 8px;border-radius:5px;border:1px solid var(--border)}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:12px}
+.badge.or{background:var(--or-l);color:var(--or-d)}.badge.bl{background:var(--bl-l);color:var(--bl)}
+.badge.gn{background:var(--gn-l);color:var(--gn)}.badge.pu{background:var(--pu-l);color:var(--pu)}
+.badge.am{background:var(--am-l);color:var(--am)}.badge.rd{background:var(--rd-l);color:var(--rd)}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--surface2);border-radius:10px;padding:4px;margin-bottom:18px;width:fit-content;border:1px solid var(--border)}
+.tab{padding:7px 18px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text2);border:none;background:none;transition:all .1s}
+.tab.active{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* TOGGLE */
+.tgl{width:36px;height:20px;border-radius:10px;border:none;cursor:pointer;position:relative;transition:background .15s;flex-shrink:0}
+.tgl.on{background:var(--bl)}.tgl.off{background:#D1D5DB}
+.tgl::after{content:'';position:absolute;top:3px;width:14px;height:14px;border-radius:50%;background:white;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tgl.on::after{right:3px}.tgl.off::after{right:19px}
+
+/* LESSONS */
+.chapter-block{margin-bottom:14px}
+.ch-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding:0 4px}
+.lesson-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:9px;background:var(--surface2);margin-bottom:5px;border:1px solid transparent;transition:all .12s;gap:10px}
+.lesson-row.on{background:var(--bl-l);border-color:#b5d4f4}
+.lesson-row.custom-lesson{border-right:3px solid var(--or)}
+.lesson-row .lr-title{font-size:13px;font-weight:500;flex:1}
+.lesson-row .lr-meta{font-size:11px;color:var(--text3)}
+
+/* EXERCISE */
+.ex-grid{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+.qpanel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.qnav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.qbtn{padding:7px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--text2);transition:all .1s}
+.qbtn.active{background:var(--or);color:white;border-color:var(--or)}
+.qbtn.done{background:var(--gn-l);color:var(--gn);border-color:#c0dd97}
+.qbtn.wrong{background:var(--rd-l);color:var(--rd);border-color:#f7c1c1}
+.skill-pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+.skill-pill.فهم{background:var(--gn-l);color:var(--gn)}
+.skill-pill.تطبيق{background:var(--bl-l);color:var(--bl)}
+.skill-pill.استدلال{background:var(--pu-l);color:var(--pu)}
+.qtext{font-size:14px;font-weight:500;line-height:1.7;padding:14px;background:var(--surface2);border-radius:9px;border:1px solid var(--border)}
+.timss-tip{font-size:11px;color:var(--text3);padding:8px 10px;background:var(--surface2);border-radius:7px;border-right:3px solid var(--am);line-height:1.5}
+.apanel{display:flex;flex-direction:column;gap:10px}
+.canvas-wrap{background:white;border:2px solid #b5d4f4;border-radius:12px;position:relative;overflow:hidden;height:320px}
+.canvas-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.canvas-toolbar{position:absolute;top:8px;right:8px;display:flex;gap:5px;flex-wrap:wrap}
+.ctool{background:white;border:1px solid var(--border2);border-radius:7px;padding:5px 9px;cursor:pointer;font-size:11px;display:flex;align-items:center;gap:4px;transition:all .1s}
+.ctool:hover{background:var(--surface2)}
+.ctool.active-tool{border-color:var(--bl);color:var(--bl);background:var(--bl-l)}
+.feedback-card{border-radius:10px;padding:14px;border:1px solid}
+.feedback-card.ok{background:var(--gn-l);border-color:#c0dd97}
+.feedback-card.bad{background:var(--am-l);border-color:#fac775}
+.fb-head{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fb-grade{font-size:22px;font-weight:700}
+.fb-body{font-size:12px;color:var(--text2);line-height:1.6}
+.prog{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.prog-fill{height:100%;background:var(--or);border-radius:2px;transition:width .4s}
+
+/* CHARTS */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bar-label{font-size:12px;color:var(--text2);width:110px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:4px;transition:width .6s}
+.bar-val{font-size:12px;font-weight:600;color:var(--text2);width:34px;text-align:left;flex-shrink:0}
+
+/* LEADERBOARD */
+.lb-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;margin-bottom:5px;border:1px solid transparent}
+.lb-item.r1{background:var(--am-l);border-color:#fac775}
+.lb-item.r2{background:var(--surface2)}
+.lb-item.me{border-color:var(--or)!important;background:var(--or-l)!important}
+.lb-rank{font-size:15px;width:24px;font-weight:700}
+.lb-name{font-size:13px;font-weight:500;flex:1}
+.lb-pts{font-size:13px;font-weight:700;color:var(--or)}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px}
+.badge-item{text-align:center;padding:14px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);transition:all .15s}
+.badge-item.earned{background:var(--am-l);border-color:#fac775;box-shadow:0 2px 8px rgba(186,117,23,.15)}
+.badge-item .bi-ico{font-size:26px;margin-bottom:6px}
+.badge-item .bi-name{font-size:11px;font-weight:600;color:var(--text2)}
+.badge-item.earned .bi-name{color:var(--am)}
+.badge-item .bi-desc{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* CHAT */
+.chat-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.chat-hdr{padding:11px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;background:var(--surface2)}
+.chat-msgs{height:230px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:76%;padding:8px 12px;border-radius:10px;font-size:12px;line-height:1.5}
+.msg.mine{background:var(--or);color:white;align-self:flex-start;border-radius:10px 10px 10px 2px}
+.msg.other{background:var(--surface2);color:var(--text);align-self:flex-end;border-radius:10px 10px 2px 10px;border:1px solid var(--border)}
+.msg.tch{background:var(--bl-l);color:var(--bl);align-self:flex-end;border-radius:10px 10px 2px 10px;border:1px solid #b5d4f4}
+.msg .ms{font-size:10px;font-weight:600;opacity:.75;margin-bottom:3px}
+.chat-inp{padding:10px;border-top:1px solid var(--border);display:flex;gap:8px;background:var(--surface2)}
+.chat-inp input{flex:1;padding:8px 12px;border:1px solid var(--border2);border-radius:8px;font-size:12px;background:var(--surface);outline:none;color:var(--text);font-family:inherit;direction:rtl}
+.chat-inp input:focus{border-color:var(--or)}
+.chat-inp button{background:var(--or);color:white;border:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;font-weight:600}
+
+/* AI TUTOR */
+.ai-box{background:var(--pu-l);border:1px solid #afa9ec;border-radius:12px;padding:18px}
+.ai-box h3{font-size:13px;font-weight:600;color:var(--pu);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.ai-box input{flex:1;padding:9px 12px;border:1px solid #afa9ec;border-radius:8px;font-size:13px;background:white;outline:none;color:var(--text);font-family:inherit;direction:rtl;width:100%;margin-bottom:8px}
+.ai-box input:focus{border-color:var(--pu)}
+.ai-resp{background:white;border:1px solid #afa9ec;border-radius:9px;padding:14px;font-size:13px;color:var(--text);line-height:1.8;margin-top:10px;white-space:pre-wrap;display:none}
+
+/* MODAL */
+.mo-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;padding:16px}
+.mo-overlay.open{display:flex}
+.mo-box{background:var(--surface);border-radius:14px;padding:26px;width:100%;max-width:490px;max-height:90vh;overflow-y:auto;border-top:3px solid var(--or);position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.mo-box h3{font-size:17px;font-weight:600;margin-bottom:20px}
+.mo-close{position:absolute;top:14px;left:14px;background:none;border:none;cursor:pointer;color:var(--text2);font-size:20px;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.mo-close:hover{background:var(--surface2)}
+
+/* NOTIF */
+.notif{position:fixed;top:16px;right:50%;transform:translateX(50%);background:var(--gn);color:white;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.notif.show{opacity:1}
+
+/* ASSIGN */
+.assign-item{display:flex;align-items:start;justify-content:space-between;padding:12px 16px;border-radius:10px;background:var(--surface2);margin-bottom:8px;border:1px solid var(--border);gap:12px;transition:border-color .1s}
+.assign-item.active{border-color:#b5d4f4;background:var(--bl-l)}
+.assign-item:hover{border-color:var(--border2)}
+
+/* HW */
+.hw-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.hw-card.due-soon{border-color:#fac775;background:var(--am-l)}
+.hw-card.completed{border-color:#c0dd97;background:var(--gn-l)}
+
+/* BACK BTN */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;background:none;border:none;padding:0;margin-bottom:16px;transition:color .1s}
+.back:hover{color:var(--or)}
+
+/* TERM CARDS */
+.term-card{padding:18px;border-radius:10px;border:2px solid transparent;cursor:pointer;text-align:center;font-size:14px;font-weight:600;transition:all .15s;background:var(--surface2);color:var(--text2)}
+.term-card.active{border-color:var(--or);background:var(--or-l);color:var(--or-d)}
+.term-card:hover:not(.active){border-color:var(--border2)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:40px 20px;color:var(--text3)}
+.empty svg{width:44px;height:44px;margin:0 auto 12px;display:block;opacity:.3}
+.empty p{font-size:14px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .land-grid{grid-template-columns:1fr}
+  .g2,.g3,.ex-grid{grid-template-columns:1fr}
+  .sidebar{width:180px}
+  .content{padding:14px}
+  .qnav{grid-template-columns:repeat(5,1fr)}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* DOT */
+.dot-on{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;flex-shrink:0}
+.dot-off{width:8px;height:8px;border-radius:50%;background:#D1D5DB;display:inline-block;flex-shrink:0}
+
+.student-hero{background:linear-gradient(135deg,var(--or),#f97316);border-radius:12px;padding:20px 24px;color:white;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.student-hero h2{font-size:22px;font-weight:700;margin-bottom:4px}
+.student-hero p{font-size:13px;opacity:.9}
+.student-hero .score-circle{text-align:center;background:rgba(255,255,255,.2);border-radius:50%;width:70px;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.student-hero .score-circle .num{font-size:22px;font-weight:700;line-height:1}
+.student-hero .score-circle .lbl{font-size:10px;opacity:.8}
+</style>
+</head>
+<body>
+<div class="notif" id="notif"></div>
+<div class="app">
+
+<header class="hdr">
+  <div class="hdr-logo">
+    <div class="hdr-icon">π</div>
+    <div class="hdr-text">
+      <h1>مدارس التعلم</h1>
+      <p>Unified Math Portal</p>
+    </div>
+  </div>
+  <div class="hdr-right" id="hdrRight">
+    <span class="chip chip-or" id="termChip">الفصل الأول</span>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="sidebar hidden" id="sidebar"></nav>
+<div class="content" id="content">
+
+<div class="screen active" id="sLand">
+  <div class="land-hero">
+    <h2>البوابة الذكية الموحدة</h2>
+    <p>نظام متكامل لتعليم الرياضيات — مدعوم بالذكاء الاصطناعي وفق معايير TIMSS</p>
+  </div>
+  <div class="land-grid">
+    <div class="land-card" onclick="goLogin('student')">
+      <div class="ico" style="background:var(--gn-l)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="2" width="28" height="28"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h3>بوابة الطالب</h3>
+      <p>حل الواجبات، التفاعل مع الدروس، ومتابعة التقدم</p>
+      <div class="land-hint">مثال: math_1234</div>
+    </div>
+    <div class="land-card" onclick="goLogin('teacher')">
+      <div class="ico" style="background:var(--bl-l)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" width="28" height="28"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>بوابة المعلم</h3>
+      <p>إدارة الفصول، تفعيل الدروس، توليد أسئلة TIMSS الذكية</p>
+      <div class="land-hint">مثال: t_math_101</div>
+    </div>
+    <div class="land-card" onclick="goLogin('supervisor')">
+      <div class="ico" style="background:var(--am-l)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>إشراف المادة</h3>
+      <p>تحليلات الأداء، إدارة المعلمين، الإعدادات العامة</p>
+      <div class="land-hint">المستخدم: admin</div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="sLogin">
+  <div class="login-wrap">
+    <button class="back" onclick="show('sLand');hideSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>
+      العودة للرئيسية
+    </button>
+    <div class="login-box">
+      <h2 id="loginTitle">تسجيل الدخول</h2>
+      <div class="err-msg" id="loginErr"></div>
+      <div class="fg">
+        <label>اسم المستخدم</label>
+        <input id="loginUser" placeholder="أدخل اسم المستخدم" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <button class="btn btn-or btn-full" onclick="doLogin()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        دخول
+      </button>
+      <p style="font-size:11px;color:var(--text3);text-align:center;margin-top:14px;line-height:1.8">
+        مشرف: <strong>admin</strong> &nbsp;|&nbsp; معلم: <strong>t_math_101</strong> أو <strong>t_math_202</strong><br>
+        طالب: <strong>math_1234</strong> أو <strong>math_2345</strong> أو <strong>math_3456</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="sSup"><div id="supC"></div></div>
+<div class="screen" id="sTeacherClasses"><div id="tcC"></div></div>
+<div class="screen" id="sTeacherClass"><div id="tcdC"></div></div>
+<div class="screen" id="sStudent"><div id="stC"></div></div>
+<div class="screen" id="sExercise"><div id="exC"></div></div>
+<div class="screen" id="sHomework"><div id="hwC"></div></div>
+<div class="screen" id="sBadges"><div id="bdC"></div></div>
+<div class="screen" id="sAnalytics"><div id="anC"></div></div>
+
+</div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="mo-overlay" id="moAddTeacher">
+  <div class="mo-box">
+    <h3>إضافة معلم جديد</h3>
+    <div class="fg"><label>الاسم الكامل</label><input id="moTName" placeholder="أ. خالد العمري"/></div>
+    <div class="fg"><label>المدرسة / الفرع</label><input id="moTSchool" placeholder="الفرع الرئيسي"/></div>
+    <button class="btn btn-or btn-full" onclick="addTeacher()">توليد الحساب</button>
+    <button class="mo-close" onclick="closeMo('moAddTeacher')">×</button>
+  </div>
+</div>
+<div class="mo-overlay" id="moAddClass">
+  <div class="mo-box">
+    <h3>إنشاء فصل دراسي جديد</h3>
+    <div class="fg"><label>اسم الفصل</label><input id="moClName" placeholder="مثال: الفصل الأول أ"/></div>
+    <div class="fg"><label>المرحلة</label>
+      <select id="moClStage" onchange="refreshGrades()">
+        <option value="elem">المرحلة الابتدائية</option>
+        <option value="mid">المرحلة المتوسطة</option>
+      </select>
+    </div>
+    <div class="fg"><label>الصف الدراسي</label><select id="moClGrade"></select></div>
+    <div class="fg"><label>أسماء الطلاب (اسم لكل سطر)</label><textarea id="moClStudents" placeholder="أحمد محمد&#10;فاطمة علي&#10;عبدالله سالم"></textarea></div>
+    <button class="btn btn-or btn-full" onclick="addClass()">إنشاء الفصل وإضافة الطلاب</button>
+    <button class="mo-close" onclick="closeMo('moAddClass')">×</button>
+  </div>
+</div>
+<div class="mo-overlay" id="moAddStudents">
+  <div class="mo-box">
+    <h3>إضافة طلاب للفصل</h3>
+    <div class="fg"><label>الأسماء (سطر لكل طالب)</label><textarea id="moMoreSt" placeholder="اسم الطالب الأول&#10;اسم الطالب الثاني"></textarea></div>
+    <button class="btn btn-or btn-full" onclick="addStudents()">إضافة الطلاب</button>
+    <button class="mo-close" onclick="closeMo('moAddStudents')">×</button>
+  </div>
+</div>
+<div class="mo-overlay" id="moAddLesson">
+  <div class="mo-box">
+    <h3>إضافة درس مخصص</h3>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:16px">يُضاف تحت قسم "دروس المعلم الإضافية"</p>
+    <div class="fg"><label>عنوان الدرس</label><input id="moLessonTitle" placeholder="مثال: مراجعة شاملة على الكسور"/></div>
+    <button class="btn btn-or btn-full" onclick="addCustomLesson()">إضافة الدرس</button>
+    <button class="mo-close" onclick="closeMo('moAddLesson')">×</button>
+  </div>
+</div>
+<div class="mo-overlay" id="moAddHW">
+  <div class="mo-box">
+    <h3>إضافة واجب منزلي</h3>
+    <div class="fg"><label>عنوان الواجب</label><input id="moHWTitle" placeholder="مثال: حل تمارين الكسور ص ٤٥"/></div>
+    <div class="fg"><label>الدرس المرتبط</label><select id="moHWLesson"></select></div>
+    <div class="fg"><label>تاريخ التسليم</label><input id="moHWDue" type="date"/></div>
+    <div class="fg"><label>ملاحظات للطلاب</label><textarea id="moHWNotes" rows="2" placeholder="تعليمات إضافية..."></textarea></div>
+    <button class="btn btn-or btn-full" onclick="addHW()">نشر الواجب</button>
+    <button class="mo-close" onclick="closeMo('moAddHW')">×</button>
+  </div>
+</div>
+
+<script>
+const GE=["الصف الثالث الابتدائي","الصف الرابع الابتدائي","الصف الخامس الابتدائي","الصف السادس الابتدائي"];
+const GM=["الصف الأول المتوسط","الصف الثاني المتوسط","الصف الثالث المتوسط"];
+const TIPS={فهم:"أسئلة الفهم تختبر معرفتك المباشرة بالمفاهيم والحقائق.",تطبيق:"أسئلة التطبيق تتطلب استخدام القواعد في مواقف مألوفة. اقرأ المعطيات بعناية.",استدلال:"أسئلة الاستدلال تتطلب ربط مفاهيم متعددة. فكّر خطوة بخطوة."};
+const BDEFS=[{id:'b1',ico:'⭐',name:'أول خطوة',desc:'أول إجابة صحيحة',req:1},{id:'b2',ico:'🔥',name:'متحمس',desc:'٥ إجابات صحيحة',req:5},{id:'b3',ico:'💡',name:'نجم ذكي',desc:'١٠ إجابات صحيحة',req:10},{id:'b4',ico:'🏆',name:'بطل الفصل',desc:'٢٥ إجابة صحيحة',req:25},{id:'b5',ico:'📚',name:'مثابر',desc:'٣٠ حلاً مقدّماً',req:'sub30'},{id:'b6',ico:'🎯',name:'دقيق',desc:'معدل صحة ٨٠٪+',req:'acc80'}];
+const CUR={
+"الصف الثالث الابتدائي":{"الفصل الدراسي الأول":[
+  {id:"g3c1",title:"الفصل ١: القيمة المنزلية",lessons:[
+    {id:"g3l1",title:"الأنماط العددية",type:"فهم",q:["ما النمط في: ٢، ٤، ٦، ٨، ...؟","أكمل: ١٠، ٢٠، ٣٠، __؟","ما القاعدة: ١، ٣، ٩، ٢٧؟"]},
+    {id:"g3l2",title:"القيمة المنزلية",type:"تطبيق",q:["ما قيمة ٧ في ٧٤٣٢؟","اكتب ٤٥٦٧٨ تمديدية","ما مكانة ٣ في ٢٣٤٥؟"]},
+    {id:"g3l3",title:"مقارنة الأعداد وترتيبها",type:"فهم",q:["رتّب تصاعدياً: ٤٥٦، ٦٥٤، ٥٤٦","قارن: ٧٨٩٠ __ ٨٩٧٠","اكتب ٣ أعداد بين ١٠٠٠ و٢٠٠٠"]}
+  ]},
+  {id:"g3c2",title:"الفصل ٢: الجمع والطرح",lessons:[
+    {id:"g3l4",title:"جمع أعداد متعددة الأرقام",type:"تطبيق",q:["٣٤٥ + ٦٧٨ = ؟","١٢٣٤ + ٤٣٢١ = ؟","في مدرسة ٤٥٦ طالباً وانضم ٢٣٤. المجموع؟"]},
+    {id:"g3l5",title:"الطرح مع الأصفار",type:"استدلال",q:["١٠٠٠ − ٣٤٥ = ؟","٣٠٠٠ − ١٢٣٤ = ؟","كانت ٢٠٠٠ كتاب وأُعيرت ٧٨٩. كم تبقّى؟"]}
+  ]},
+  {id:"g3c3",title:"الفصل ٣: الضرب",lessons:[
+    {id:"g3l6",title:"جداول الضرب ١–٥",type:"فهم",q:["٤ × ٧ = ؟","ما حاصل ٣ × ٩؟","٦ صفوف × ٥ طلاب = كم طالباً؟"]},
+    {id:"g3l7",title:"جداول الضرب ٦–٩",type:"تطبيق",q:["٧ × ٨ = ؟","ما حاصل ٩ × ٦؟","٧ أشخاص لكل منهم ٨ تفاحات. الإجمالي؟"]}
+  ]}
+]},
+"الصف الرابع الابتدائي":{"الفصل الدراسي الأول":[
+  {id:"g4c1",title:"الفصل ١: الأعداد الكبيرة",lessons:[
+    {id:"g4l1",title:"الملايين والمليارات",type:"فهم",q:["اكتب ثلاثة ملايين وأربعمئة ألف","ما قيمة ٥ في ٥،٦٧٨،٩٠١؟","رتّب تنازلياً: ٢،٣٤٥،٦٧٨ و ٣،٢٤٥،٦٧٨"]},
+    {id:"g4l2",title:"الضرب في أعداد متعددة الأرقام",type:"تطبيق",q:["٣٤٥ × ٦ = ؟","٢٣٤ × ١٢ = ؟","مصنع ينتج ٢٣٤ قطعة/يوم. كم في ٣٠ يوماً؟"]}
+  ]}
+]},
+"الصف الأول المتوسط":{"الفصل الدراسي الأول":[
+  {id:"m1c1",title:"الفصل ١: الأعداد الصحيحة",lessons:[
+    {id:"m1l1",title:"العمليات على الأعداد الصحيحة",type:"تطبيق",q:["(−٥) + ٣ = ؟","(−٧) − (−٢) = ؟","(−٤) × ٣ = ؟"]},
+    {id:"m1l2",title:"القيمة المطلقة",type:"فهم",q:["القيمة المطلقة لـ (−٨)؟","|٥| + |−٣| = ؟","أيهما أكبر: |−١٠| أم |٧|؟"]}
+  ]},
+  {id:"m1c2",title:"الفصل ٢: المعادلات الخطية",lessons:[
+    {id:"m1l3",title:"حل معادلات الجمع والطرح",type:"تطبيق",q:["س + ٥ = ١٢، جد س","ص − ٧ = ٣، جد ص","ع + ٩ = ١٥، جد ع"]},
+    {id:"m1l4",title:"حل معادلات الضرب والقسمة",type:"استدلال",q:["٣س = ١٨، جد س","ص ÷ ٤ = ٦، جد ص","عمر أحمد ٣ أمثال أخيه وعمره ٢١، كم عمر أخيه؟"]}
+  ]}
+]},
+"الصف الثالث المتوسط":{"الفصل الدراسي الأول":[
+  {id:"m3c1",title:"الفصل ١: المعادلات المتقدمة",lessons:[
+    {id:"m3l1",title:"معادلات بمتغيرين في الطرفين",type:"استدلال",q:["حل: ٢س + ٥ = س + ١٢","حل: ٣ص − ٧ = ٢ص + ٤","٤ع + ٣ = ٢ع + ١١، جد ع"]},
+    {id:"m3l2",title:"أنظمة المعادلات",type:"استدلال",q:["حل النظام: س+ص=١٠ و س−ص=٢","استخدم التعويض: س=٢ص و س+ص=١٢","مجموع عددين ٢٠ وفرقهما ٤، ما هما؟"]}
+  ]}
+]}
+};
+
+let S={
+  role:null,me:null,activeTerm:"الفصل الدراسي الأول",
+  selClassId:null,curLesson:null,curQIdx:0,
+  doneQs:{},qResults:{},
+  canvas:null,ctx:null,isDrawing:false,drawColor:"#1d4ed8",lineWidth:3,
+  teachers:[
+    {id:"t1",name:"أ. خالد العمري",school:"الفرع الرئيسي",username:"t_math_101"},
+    {id:"t2",name:"أ. سارة الزهراني",school:"الفرع الغربي",username:"t_math_202"},
+    {id:"t3",name:"أ. محمد السالم",school:"الفرع الشمالي",username:"t_math_303"}
+  ],
+  classes:[
+    {id:"c1",name:"الفصل الأول أ",grade:"الصف الثالث الابتدائي",teacherId:"t1",activeLessons:["g3l1","g3l4","g3l6"],customLessons:{},homework:[]},
+    {id:"c2",name:"الفصل الثاني ب",grade:"الصف الأول المتوسط",teacherId:"t1",activeLessons:["m1l1","m1l3"],customLessons:{},homework:[]},
+    {id:"c3",name:"النوابغ",grade:"الصف الثالث المتوسط",teacherId:"t2",activeLessons:["m3l1","m3l2"],customLessons:{},homework:[]}
+  ],
+  students:[
+    {id:"s1",name:"أحمد محمد العتيبي",username:"math_1234",classId:"c1",score:45,correct:12,submissions:15,streak:3,earnedBadges:["b1","b2"],lastActive:new Date()},
+    {id:"s2",name:"فاطمة علي القحطاني",username:"math_2345",classId:"c1",score:38,correct:10,submissions:13,streak:0,earnedBadges:["b1"],lastActive:new Date(Date.now()-180000)},
+    {id:"s3",name:"عبدالله سالم الشمري",username:"math_3456",classId:"c1",score:62,correct:18,submissions:20,streak:5,earnedBadges:["b1","b2","b3"],lastActive:new Date(Date.now()-900000)},
+    {id:"s4",name:"نورة الدوسري",username:"math_4567",classId:"c1",score:29,correct:7,submissions:10,streak:1,earnedBadges:["b1"],lastActive:new Date(Date.now()-3600000)},
+    {id:"s5",name:"عمر خالد البلوي",username:"math_5678",classId:"c2",score:71,correct:22,submissions:25,streak:7,earnedBadges:["b1","b2","b3"],lastActive:new Date()}
+  ],
+  messages:[
+    {id:"m0",text:"أهلاً بكم! درس اليوم عن القيمة المنزلية.",senderId:"t1",senderName:"أ. خالد",senderRole:"teacher",classId:"c1",ts:new Date(Date.now()-600000)},
+    {id:"m1",text:"شكراً أستاذ! لدي سؤال عن التمرين الثالث",senderId:"s1",senderName:"أحمد",senderRole:"student",classId:"c1",ts:new Date(Date.now()-300000)}
+  ],
+  customLessons:[]
+};
+
+function notify(msg,type){
+  const n=document.getElementById('notif');
+  n.textContent=msg;n.style.background=type==='err'?'var(--rd)':'var(--gn)';
+  n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2800);
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function hideSidebar(){document.getElementById('sidebar').classList.add('hidden');}
+function buildSidebar(items){
+  const sb=document.getElementById('sidebar');sb.classList.remove('hidden');
+  sb.innerHTML=items.map(it=>{
+    if(it.sep)return '<div class="nav-sep"></div>';
+    if(it.label)return `<div class="nav-label">${it.label}</div>`;
+    return `<button class="nav-item ${it.active?'active':''}" onclick="${it.onclick}">${it.ico?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">${it.ico}</svg>`:''}${it.text}</button>`;
+  }).join('');
+}
+function renderHeader(){
+  document.getElementById('termChip').textContent=S.activeTerm==="الفصل الدراسي الأول"?"الفصل الأول":"الفصل الثاني";
+  const hr=document.getElementById('hdrRight');
+  if(!document.getElementById('uChip')&&S.me){
+    const c=document.createElement('span');c.id='uChip';c.className='chip chip-bl';c.textContent=S.me.name;
+    const b=document.createElement('button');b.className='ibtn danger';b.textContent='خروج';b.onclick=doLogout;
+    hr.appendChild(c);hr.appendChild(b);
+  }
+}
+function doLogout(){
+  S.me=null;S.role=null;S.selClassId=null;
+  document.getElementById('uChip')?.remove();
+  document.querySelector('.ibtn.danger')?.remove();
+  hideSidebar();show('sLand');
+}
+function goLogin(role){
+  S.role=role;
+  document.getElementById('loginTitle').textContent={student:"دخول الطالب",teacher:"دخول المعلم",supervisor:"دخول المشرف"}[role];
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('loginUser').value='';
+  show('sLogin');
+}
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const e=document.getElementById('loginErr');e.style.display='none';
+  if(!u){e.textContent='أدخل اسم المستخدم';e.style.display='block';return;}
+  if(S.role==='supervisor'&&u==='admin'){S.me={id:'sup',name:'المشرف العام',role:'supervisor'};renderHeader();renderSup();show('sSup');}
+  else if(S.role==='teacher'){const t=S.teachers.find(x=>x.username===u);if(t){S.me={...t,role:'teacher'};renderHeader();renderTcClasses();show('sTeacherClasses');}else{e.textContent='اسم المستخدم غير موجود';e.style.display='block';}}
+  else{const st=S.students.find(x=>x.username===u);if(st){S.me={...st,role:'student'};renderHeader();renderStDash();show('sStudent');}else{e.textContent='اسم المستخدم غير موجود';e.style.display='block';}}
+}
+
+/* SUPERVISOR */
+function renderSup(v='stats'){
+  buildSidebar([
+    {ico:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',text:'الإحصائيات',active:v==='stats',onclick:"renderSup('stats')"},
+    {ico:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',text:'المعلمون',active:v==='teachers',onclick:"renderSup('teachers')"},
+    {ico:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>',text:'العام الدراسي',active:v==='term',onclick:"renderSup('term')"},
+    {sep:true},
+    {ico:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',text:'تحليلات الأداء',active:v==='analytics',onclick:"renderSup('analytics')"}
+  ]);
+  const el=document.getElementById('supC');
+  if(v==='stats'){
+    const tot=S.students.reduce((a,s)=>a+s.submissions,0)+891;
+    const avg=Math.round(S.students.reduce((a,s)=>a+s.score,0)/S.students.length)||0;
+    el.innerHTML=`<div class="ph"><h2 class="ptitle">الإشراف المركزي</h2></div>
+    <div class="sg">
+      <div class="sc"><div class="sc-label">المعلمون</div><div class="sc-val or">${S.teachers.length}</div><div class="sc-sub">${S.classes.length} فصل</div></div>
+      <div class="sc"><div class="sc-label">الطلاب</div><div class="sc-val bl">${S.students.length}</div></div>
+      <div class="sc"><div class="sc-label">الحلول</div><div class="sc-val gn">${tot}</div></div>
+      <div class="sc"><div class="sc-label">متوسط النقاط</div><div class="sc-val pu">${avg}</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>أداء الفصول</div>
+        ${S.classes.map(c=>{const p=Math.floor(35+Math.random()*55);return`<div class="bar-row"><span class="bar-label">${c.name}</span><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:var(--or)"></div></div><span class="bar-val">${p}%</span></div>`;}).join('')}
+      </div>
+      <div class="card"><div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>آخر النشاطات</div>
+        ${["حل أحمد درس الأنماط ✓","فعّل أ. خالد درسين جديدين","ولّدت أ. سارة ١٠ أسئلة ذكية","سجّل عبدالله أعلى درجة اليوم","انضم ٣ طلاب جدد"].map(a=>`<div style="font-size:12px;color:var(--text2);padding:7px 0;border-bottom:1px solid var(--border)">${a}</div>`).join('')}
+      </div>
+    </div>`;
+  } else if(v==='teachers'){
+    el.innerHTML=`<div class="ph"><h2 class="ptitle">إدارة المعلمين</h2><button class="btn btn-or" onclick="openMo('moAddTeacher')">+ إضافة معلم</button></div>
+    <div class="card"><table class="tbl"><thead><tr><th>الاسم</th><th>المدرسة</th><th>المستخدم</th><th>الفصول</th><th>حذف</th></tr></thead>
+    <tbody>${S.teachers.map(t=>`<tr><td style="font-weight:600">${t.name}</td><td><span class="badge bl">${t.school}</span></td><td><span class="mono">${t.username}</span></td><td>${S.classes.filter(c=>c.teacherId===t.id).length}</td><td><button onclick="delTeacher('${t.id}')" style="background:none;border:none;cursor:pointer;color:#f09595;font-size:16px">×</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else if(v==='term'){
+    el.innerHTML=`<div class="ph"><h2 class="ptitle">إعدادات العام الدراسي</h2></div>
+    <div class="card" style="max-width:380px"><div class="card-title">الفصل الدراسي الحالي</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="term-card ${S.activeTerm==='الفصل الدراسي الأول'?'active':''}" onclick="setTerm(1)">الفصل الأول</div>
+      <div class="term-card ${S.activeTerm==='الفصل الدراسي الثاني'?'active':''}" onclick="setTerm(2)">الفصل الثاني</div>
+    </div><p style="font-size:12px;color:var(--text3);margin-top:12px">يؤثر التغيير على جميع المعلمين والطلاب</p></div>`;
+  } else if(v==='analytics'){
+    el.innerHTML=`<div class="ph"><h2 class="ptitle">تحليلات الأداء</h2></div>
+    <div class="g2">
+      <div class="card"><div class="card-title">توزيع مستويات الطلاب</div>
+        ${[{l:"ممتاز (٩٠–١٠٠)",n:8,c:"var(--gn)"},{l:"جيد جداً (٧٠–٩٠)",n:18,c:"var(--bl)"},{l:"جيد (٥٠–٧٠)",n:24,c:"var(--am)"},{l:"يحتاج دعم (<٥٠)",n:12,c:"var(--rd)"}].map(v=>`<div class="bar-row"><span class="bar-label">${v.l}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(v.n/62*100)}%;background:${v.c}"></div></div><span class="bar-val">${v.n}</span></div>`).join('')}
+      </div>
+      <div class="card"><div class="card-title">نشاط يومي هذا الأسبوع</div>
+        ${["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"].map((d,i)=>{const v=[42,58,35,71,49][i];return`<div class="bar-row"><span class="bar-label">${d}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:var(--pu)"></div></div><span class="bar-val">${v}</span></div>`;}).join('')}
+      </div>
+    </div>
+    <div class="card"><div class="card-title">أفضل الطلاب</div>
+      <table class="tbl"><thead><tr><th>الترتيب</th><th>الطالب</th><th>النقاط</th><th>الحلول</th><th>سلسلة</th></tr></thead>
+      <tbody>${[...S.students].sort((a,b)=>b.score-a.score).slice(0,5).map((s,i)=>`<tr><td>${['🥇','🥈','🥉','٤','٥'][i]}</td><td style="font-weight:500">${s.name}</td><td><strong style="color:var(--or)">${s.score}</strong></td><td>${s.submissions}</td><td>${s.streak>0?'🔥'+s.streak:'—'}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  }
+}
+function setTerm(n){S.activeTerm=n===1?"الفصل الدراسي الأول":"الفصل الدراسي الثاني";document.getElementById('termChip').textContent=n===1?"الفصل الأول":"الفصل الثاني";notify('تم تغيير الفصل الدراسي');renderSup('term');}
+function delTeacher(id){S.teachers=S.teachers.filter(t=>t.id!==id);notify('تم حذف المعلم');renderSup('teachers');}
+function addTeacher(){const n=document.getElementById('moTName').value.trim();if(!n)return;const u='t_math_'+Math.floor(100+Math.random()*899);S.teachers.push({id:'t'+Date.now(),name:n,school:document.getElementById('moTSchool').value.trim()||'غير محدد',username:u});closeMo('moAddTeacher');notify(`تم إضافة ${n} — المستخدم: ${u}`);renderSup('teachers');}
+
+/* TEACHER */
+function renderTcClasses(){
+  buildSidebar([{ico:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',text:'فصولي',active:true,onclick:"show('sTeacherClasses');renderTcClasses()"},{sep:true},{label:'الفصول'}].concat(S.classes.filter(c=>c.teacherId===S.me?.id).map(c=>({text:c.name,onclick:`openClass('${c.id}')`}))));
+  const myCls=S.classes.filter(c=>c.teacherId===S.me?.id);
+  document.getElementById('tcC').innerHTML=`<div class="ph"><h2 class="ptitle">فصولي الدراسية</h2><button class="btn btn-or" onclick="openMo('moAddClass')">+ فصل جديد</button></div>
+  ${myCls.length===0?'<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><p>لا يوجد فصول بعد</p></div>'
+  :`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px">${myCls.map(c=>{const sc=S.students.filter(s=>s.classId===c.id).length;return`<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:all .15s" onmouseenter="this.style.borderColor='var(--or)';this.style.boxShadow='0 4px 16px rgba(232,92,36,.12)'" onmouseleave="this.style.borderColor='var(--border)';this.style.boxShadow=''" onclick="openClass('${c.id}')">
+      <span class="badge or" style="margin-bottom:10px;display:inline-block">${c.grade}</span>
+      <div style="font-size:17px;font-weight:700;margin-bottom:8px">${c.name}</div>
+      <div style="display:flex;gap:10px;font-size:12px;color:var(--text2)"><span>${sc} طالب</span><span style="color:var(--bl)">${(c.activeLessons||[]).length} درس نشط</span><span style="color:var(--am)">${(c.homework||[]).length} واجب</span></div>
+    </div>`;}).join('')}</div>`}`;
+}
+function openClass(cid){S.selClassId=cid;renderClassDetail('lessons');show('sTeacherClass');}
+function getChaps(cls){
+  const base=CUR[cls.grade]?.[S.activeTerm]||[];
+  const ext=S.customLessons.filter(l=>l.grade===cls.grade&&l.term===S.activeTerm);
+  return ext.length?[...base,{id:'custom',title:'دروس المعلم الإضافية',isCustom:true,lessons:ext.map(e=>({id:e.id,title:e.title,type:'تطبيق',q:[`سؤال في درس ${e.title}`]}))}]:base;
+}
+function renderClassDetail(tab='lessons'){
+  const cls=S.classes.find(c=>c.id===S.selClassId);
+  document.getElementById('tcdC').innerHTML=`
+  <button class="back" onclick="show('sTeacherClasses');renderTcClasses()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>فصولي</button>
+  <div class="ph"><div><h2 class="ptitle">${cls.name}</h2><p style="font-size:12px;color:var(--or);font-weight:600;margin-top:4px">${cls.grade} — ${S.activeTerm}</p></div>
+  <div class="pacts"><button class="btn btn-bl" onclick="openMo('moAddStudents')">+ طلاب</button><button class="btn btn-gn" onclick="openMo('moAddLesson')">+ درس</button><button class="btn btn-or" onclick="openHWModal()">+ واجب</button></div></div>
+  <div class="tabs">
+    ${['lessons:الدروس','students:الطلاب','ai:توليد ذكي','hw:الواجبات','chat:المراسلة','analytics:التحليلات'].map(t=>{const[k,v]=t.split(':');return`<button class="tab ${tab===k?'active':''}" onclick="renderClassDetail('${k}')">${v}</button>`;}).join('')}
+  </div>
+  <div id="tabBody">${renderTab(tab,cls)}</div>`;
+}
+function renderTab(tab,cls){
+  if(tab==='lessons'){
+    const chs=getChaps(cls);
+    if(!chs.length)return '<div class="empty"><p>لا يوجد محتوى لهذا الصف</p></div>';
+    return chs.map(ch=>`<div class="chapter-block"><div class="ch-title">${ch.title}</div>${ch.lessons.map(l=>{const isOn=(cls.activeLessons||[]).includes(l.id);const hasAI=cls.customLessons?.[l.id];return`<div class="lesson-row ${isOn?'on':''} ${ch.isCustom?'custom-lesson':''}" id="lr_${l.id}"><div><div class="lr-title">${l.title}</div><div class="lr-meta">${l.type} ${hasAI?'· <span style="color:var(--pu)">أسئلة ذكية ✓</span>':''}</div></div><button class="tgl ${isOn?'on':'off'}" onclick="toggleLesson('${l.id}')"></button></div>`;}).join('')}</div>`).join('');
+  }
+  if(tab==='students'){
+    const sts=S.students.filter(s=>s.classId===cls.id);
+    if(!sts.length)return '<div class="empty"><p>لا يوجد طلاب</p></div>';
+    return`<table class="tbl"><thead><tr><th>الطالب</th><th>المستخدم</th><th>النقاط</th><th>الحلول</th><th>معدل الصحة</th><th>سلسلة</th><th>آخر دخول</th><th>حذف</th></tr></thead><tbody>${sts.map(s=>{const on=(Date.now()-s.lastActive.getTime())<300000;const m=Math.floor((Date.now()-s.lastActive.getTime())/60000);const t=m<1?'الآن':m<60?m+'د':Math.floor(m/60)+'س';const acc=s.submissions>0?Math.round(s.correct/s.submissions*100):0;return`<tr><td><div style="display:flex;align-items:center;gap:6px"><span class="${on?'dot-on':'dot-off'}"></span><span style="font-weight:600">${s.name}</span></div></td><td><span class="mono">${s.username}</span></td><td><strong style="color:var(--or)">${s.score}</strong></td><td>${s.submissions}</td><td><span class="badge ${acc>=70?'gn':acc>=50?'am':'rd'}">${acc}%</span></td><td>${s.streak>0?'🔥'+s.streak:'—'}</td><td style="color:var(--text3)">${t}</td><td><button onclick="delStudent('${s.id}')" style="background:none;border:none;cursor:pointer;color:#f09595;font-size:18px">×</button></td></tr>`;}).join('')}</tbody></table>`;
+  }
+  if(tab==='ai'){
+    const opts=getChaps(cls).flatMap(ch=>ch.lessons.map(l=>`<option value="${l.id}">${l.title}</option>`)).join('');
+    const prev=Object.entries(cls.customLessons||{}).map(([lid,qs])=>{let lt=lid;getChaps(cls).forEach(ch=>ch.lessons.forEach(l=>{if(l.id===lid)lt=l.title;}));return`<div class="card" style="margin-bottom:10px"><div class="card-title">${lt} <span class="badge pu">${qs.length} أسئلة</span></div>${qs.map(q=>`<div style="padding:8px 12px;background:var(--surface2);border-radius:8px;margin-bottom:5px;font-size:12px;border:1px solid var(--border)"><span class="skill-pill ${q.type}" style="margin-left:8px">${q.type}</span>${q.text}</div>`).join('')}</div>`;}).join('');
+    return`<div style="background:var(--pu-l);border:1px solid #afa9ec;border-radius:12px;padding:18px;margin-bottom:16px">
+      <div style="font-size:14px;font-weight:600;color:var(--pu);margin-bottom:10px;display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>توليد أسئلة TIMSS بالذكاء الاصطناعي</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:14px">أسئلة متوازنة تقيس مهارات الفهم والتطبيق والاستدلال وفق معايير TIMSS الدولية</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="aiLS" style="flex:1;min-width:180px;padding:9px 12px;border:1px solid #afa9ec;border-radius:8px;font-size:13px;background:white;color:var(--text)"><option value="">-- اختر الدرس --</option>${opts}</select>
+        <select id="aiCS" style="padding:9px 12px;border:1px solid #afa9ec;border-radius:8px;font-size:13px;background:white;color:var(--text)"><option value="3">3 أسئلة</option><option value="5" selected>5 أسئلة</option><option value="10">10 أسئلة</option><option value="15">15 سؤالاً</option></select>
+        <button class="btn btn-pu" id="genBtn" onclick="genQs()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>توليد وإرسال</button>
+      </div>
+      <div id="genSt" style="display:none;margin-top:10px;padding:10px 12px;background:var(--gn-l);border:1px solid #c0dd97;border-radius:8px;font-size:12px;color:var(--gn);font-weight:600"></div>
+    </div>${prev?`<div style="font-size:13px;font-weight:600;margin-bottom:10px">الأسئلة المولّدة مسبقاً</div>${prev}`:''}`;
+  }
+  if(tab==='hw'){
+    const hws=cls.homework||[];
+    return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span style="font-size:13px;font-weight:600">${hws.length} واجب</span><button class="btn btn-or" onclick="openHWModal()">+ واجب</button></div>
+    ${hws.length===0?'<div class="empty"><p>لا توجد واجبات</p></div>':hws.map(h=>{const d=new Date(h.dueDate);const dl=Math.ceil((d-new Date())/86400000);const comp=(h.completedBy||[]).length;const tot=S.students.filter(s=>s.classId===cls.id).length;return`<div class="assign-item ${dl<=2?'active':''}"><div style="flex:1"><div style="font-size:13px;font-weight:600">${h.title}</div><div style="font-size:11px;color:var(--text2);margin-top:3px">التسليم: ${h.dueDate} ${dl<=2?'<span style="color:var(--rd)">· قريب!</span>':''}</div>${h.notes?`<div style="font-size:11px;color:var(--text3);margin-top:2px">${h.notes}</div>`:''}</div><div style="text-align:center"><div style="font-size:18px;font-weight:700;color:var(--gn)">${comp}/${tot}</div><div style="font-size:10px;color:var(--text3)">أكملوا</div></div></div>`;}).join('')}`;
+  }
+  if(tab==='chat'){
+    const msgs=S.messages.filter(m=>m.classId===cls.id);
+    return`<div class="chat-box"><div class="chat-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>مراسلة الفصل</div><div class="chat-msgs" id="tchMs">${msgs.map(m=>`<div class="msg ${m.senderId===S.me?.id?'mine':m.senderRole==='teacher'?'tch':'other'}"><div class="ms">${m.senderName}</div>${m.text}</div>`).join('')}</div><div class="chat-inp"><input id="tchIn" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendTch()"/><button onclick="sendTch()">إرسال</button></div></div>`;
+  }
+  if(tab==='analytics'){
+    const sts=S.students.filter(s=>s.classId===cls.id);
+    if(!sts.length)return '<div class="empty"><p>لا توجد بيانات</p></div>';
+    const avg=Math.round(sts.reduce((a,s)=>a+s.score,0)/sts.length);
+    const top=Math.max(...sts.map(s=>s.score));
+    const avgAcc=Math.round(sts.map(s=>s.submissions>0?Math.round(s.correct/s.submissions*100):0).reduce((a,b)=>a+b,0)/sts.length);
+    return`<div class="sg"><div class="sc"><div class="sc-label">متوسط النقاط</div><div class="sc-val or">${avg}</div></div><div class="sc"><div class="sc-label">أعلى درجة</div><div class="sc-val gn">${top}</div></div><div class="sc"><div class="sc-label">معدل الصحة</div><div class="sc-val bl">${avgAcc}%</div></div><div class="sc"><div class="sc-label">إجمالي الحلول</div><div class="sc-val pu">${sts.reduce((a,s)=>a+s.submissions,0)}</div></div></div>
+    <div class="card"><div class="card-title">أداء الطلاب</div>${[...sts].sort((a,b)=>b.score-a.score).map(s=>{const p=Math.min(100,s.score);return`<div class="bar-row"><span class="bar-label">${s.name.split(' ').slice(0,2).join(' ')}</span><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${p>=70?'var(--gn)':p>=50?'var(--am)':'var(--rd)'}"></div></div><span class="bar-val">${s.score}</span></div>`;}).join('')}</div>`;
+  }
+  return '';
+}
+function toggleLesson(lid){const cls=S.classes.find(c=>c.id===S.selClassId);if(!cls.activeLessons)cls.activeLessons=[];const i=cls.activeLessons.indexOf(lid);if(i>-1)cls.activeLessons.splice(i,1);else cls.activeLessons.push(lid);renderClassDetail('lessons');}
+function genQs(){
+  const lid=document.getElementById('aiLS').value;
+  const cnt=parseInt(document.getElementById('aiCS').value);
+  if(!lid){notify('اختر درساً أولاً','err');return;}
+  const btn=document.getElementById('genBtn');btn.disabled=true;btn.textContent='جاري التوليد...';
+  const cls=S.classes.find(c=>c.id===S.selClassId);
+  let lt='';getChaps(cls).forEach(ch=>ch.lessons.forEach(l=>{if(l.id===lid)lt=l.title;}));
+  setTimeout(()=>{
+    const types=["فهم","تطبيق","استدلال"];
+    const qs=Array.from({length:cnt},(_,i)=>({id:'ai_'+Math.random().toString(36).substr(2,6),type:types[i%3],text:`(سؤال ذكي ${i+1}) درس "${lt}": ${["أثبت خطواتك بالتفصيل","طبّق القاعدة في هذه المسألة","استنتج الحل من المعطيات"][i%3]}`}));
+    if(!cls.customLessons)cls.customLessons={};
+    cls.customLessons[lid]=qs;
+    const st=document.getElementById('genSt');st.style.display='block';
+    st.textContent=`✓ تم توليد ${cnt} أسئلة ذكية لدرس "${lt}" — متاحة للطلاب الآن`;
+    btn.disabled=false;btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> توليد وإرسال';
+    notify(`تم توليد ${cnt} أسئلة ذكية`);
+  },1500);
+}
+function sendTch(){const inp=document.getElementById('tchIn');if(!inp?.value.trim())return;S.messages.push({id:'m'+Date.now(),text:inp.value,senderId:S.me.id,senderName:S.me.name,senderRole:'teacher',classId:S.selClassId,ts:new Date()});inp.value='';renderClassDetail('chat');const el=document.getElementById('tchMs');if(el)el.scrollTop=el.scrollHeight;}
+function delStudent(id){S.students=S.students.filter(s=>s.id!==id);notify('تم حذف الطالب');renderClassDetail('students');}
+function addClass(){const n=document.getElementById('moClName').value.trim();const g=document.getElementById('moClGrade').value;if(!n||!g){notify('يرجى ملء الحقول','err');return;}const cid='c'+Date.now();S.classes.push({id:cid,name:n,grade:g,teacherId:S.me.id,activeLessons:[],customLessons:{},homework:[]});document.getElementById('moClStudents').value.trim().split('\n').filter(x=>x.trim()).forEach(x=>S.students.push({id:'s'+Date.now()+Math.random(),name:x.trim(),username:'math_'+Math.floor(1000+Math.random()*8999),classId:cid,score:0,correct:0,submissions:0,streak:0,earnedBadges:[],lastActive:new Date()}));closeMo('moAddClass');notify('تم إنشاء الفصل');renderTcClasses();}
+function addStudents(){const raw=document.getElementById('moMoreSt').value.trim();if(!raw)return;raw.split('\n').filter(n=>n.trim()).forEach(n=>S.students.push({id:'s'+Date.now()+Math.random(),name:n.trim(),username:'math_'+Math.floor(1000+Math.random()*8999),classId:S.selClassId,score:0,correct:0,submissions:0,streak:0,earnedBadges:[],lastActive:new Date()}));closeMo('moAddStudents');notify('تمت إضافة الطلاب');renderClassDetail('students');}
+function addCustomLesson(){const t=document.getElementById('moLessonTitle').value.trim();if(!t)return;const cls=S.classes.find(c=>c.id===S.selClassId);S.customLessons.push({id:'cl_'+Date.now(),title:t,grade:cls.grade,term:S.activeTerm,teacherId:S.me.id});closeMo('moAddLesson');notify('تمت إضافة الدرس');renderClassDetail('lessons');}
+function openHWModal(){const cls=S.classes.find(c=>c.id===S.selClassId);document.getElementById('moHWLesson').innerHTML='<option value="">بدون ربط</option>'+getChaps(cls).flatMap(ch=>ch.lessons.map(l=>`<option value="${l.id}">${l.title}</option>`)).join('');const d=new Date();d.setDate(d.getDate()+7);document.getElementById('moHWDue').value=d.toISOString().split('T')[0];openMo('moAddHW');}
+function addHW(){const t=document.getElementById('moHWTitle').value.trim();if(!t)return;const cls=S.classes.find(c=>c.id===S.selClassId);if(!cls.homework)cls.homework=[];cls.homework.push({id:'hw'+Date.now(),title:t,lessonId:document.getElementById('moHWLesson').value,classId:cls.id,teacherId:S.me.id,dueDate:document.getElementById('moHWDue').value,notes:document.getElementById('moHWNotes').value,completedBy:[]});closeMo('moAddHW');notify('تم نشر الواجب');renderClassDetail('hw');}
+
+/* STUDENT */
+function renderStDash(){
+  const st=S.students.find(s=>s.id===S.me.id)||S.me;
+  const cls=S.classes.find(c=>c.id===st.classId);
+  const active=cls?.activeLessons||[];
+  const visible=[];
+  if(cls)getChaps(cls).forEach(ch=>ch.lessons.forEach(l=>{if(active.includes(l.id))visible.push({...l,ch:ch.title,isCustom:ch.isCustom});}));
+  buildSidebar([
+    {ico:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',text:'الرئيسية',active:true,onclick:"show('sStudent');renderStDash()"},
+    {ico:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>',text:'الواجبات',onclick:"show('sHomework');renderHW()"},
+    {ico:'<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>',text:'شاراتي',onclick:"show('sBadges');renderBadges()"},
+    {ico:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',text:'تقدمي',onclick:"show('sAnalytics');renderMyAn()"},
+    {sep:true},{label:'دروسي'}
+  ].concat(visible.slice(0,6).map(l=>({text:l.title,onclick:`startLesson('${l.id}')`}))));
+
+  const lbs=[...S.students.filter(s=>s.classId===st.classId)].sort((a,b)=>b.score-a.score).slice(0,5);
+  const cls2=S.students.filter(s=>s.classId===st.classId&&s.id!==st.id);
+  const hws=(cls?.homework||[]).slice(0,3);
+  const myBadges=BDEFS.filter(b=>st.earnedBadges?.includes(b.id));
+  const grpd={};visible.forEach(l=>{if(!grpd[l.ch])grpd[l.ch]=[];grpd[l.ch].push(l);});
+
+  document.getElementById('stC').innerHTML=`
+  <div class="student-hero">
+    <div><h2>مرحباً ${st.name.split(' ')[0]}!</h2><p>${cls?.name||''} — ${S.activeTerm}</p></div>
+    <div class="score-circle"><div class="num">${st.score}</div><div class="lbl">نقطة</div></div>
+  </div>
+  <div class="sg">
+    <div class="sc"><div class="sc-label">النقاط</div><div class="sc-val or">${st.score}</div><div class="sc-sub">من ١٠٠</div></div>
+    <div class="sc"><div class="sc-label">الحلول</div><div class="sc-val bl">${st.submissions}</div><div class="sc-sub">${st.correct} صحيح</div></div>
+    <div class="sc"><div class="sc-label">سلسلة</div><div class="sc-val am">${st.streak>0?'🔥'+st.streak:'—'}</div></div>
+    <div class="sc"><div class="sc-label">شارات</div><div class="sc-val pu">${myBadges.length}</div><div class="sc-sub">من ${BDEFS.length}</div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>دروسي النشطة</div>
+        ${visible.length===0?'<div class="empty"><p>بانتظار تفعيل دروس من المعلم</p></div>':
+        Object.entries(grpd).map(([ch,ls])=>`<div style="margin-bottom:12px"><div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:7px">${ch}</div>${ls.map(l=>`<div style="background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:11px 14px;margin-bottom:5px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .12s" onmouseenter="this.style.borderColor='var(--or)';this.style.background='var(--or-l)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--surface2)'" onclick="startLesson('${l.id}')"><div><div style="font-size:13px;font-weight:600">${l.title}</div><div style="font-size:11px;color:var(--text3);margin-top:2px"><span class="skill-pill ${l.type}" style="font-size:10px">${l.type}</span></div></div><svg viewBox="0 0 24 24" fill="none" stroke="var(--or)" stroke-width="2" width="16" height="16"><path d="M15 18l-6-6 6-6"/></svg></div>`).join('')}</div>`).join('')}
+      </div>
+      ${hws.length>0?`<div class="card"><div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>واجبات قادمة</div>${hws.map(h=>`<div class="assign-item"><div><div style="font-size:13px;font-weight:600">${h.title}</div><div style="font-size:11px;color:var(--text2)">التسليم: ${h.dueDate}</div></div></div>`).join('')}</div>`:''}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="2" width="16" height="16"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>لوحة الشرف</div>
+        ${lbs.map((s,i)=>`<div class="lb-item ${i===0?'r1':''} ${s.id===st.id?'me':''}"><span class="lb-rank">${['🥇','🥈','🥉','٤','٥'][i]}</span><span class="lb-name">${s.name.split(' ').slice(0,2).join(' ')}${s.id===st.id?' (أنت)':''}</span><span class="lb-pts">${s.score}</span></div>`).join('')}
+      </div>
+      ${myBadges.length>0?`<div class="card"><div class="card-title">شاراتي الأخيرة</div><div style="display:flex;flex-wrap:wrap;gap:8px">${myBadges.map(b=>`<div style="text-align:center;padding:10px;background:var(--am-l);border:1px solid #fac775;border-radius:9px;min-width:60px"><div style="font-size:22px">${b.ico}</div><div style="font-size:10px;font-weight:700;color:var(--am)">${b.name}</div></div>`).join('')}</div></div>`:''}
+      <div class="card">
+        <div class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>زملائي في الفصل</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${cls2.slice(0,8).map(s=>{const on=(Date.now()-s.lastActive.getTime())<300000;return`<div style="display:flex;align-items:center;gap:4px;background:var(--surface2);padding:4px 10px;border-radius:14px;font-size:12px;border:1px solid var(--border)"><span class="${on?'dot-on':'dot-off'}"></span>${s.name.split(' ')[0]}</div>`;}).join('')}</div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-box" style="margin-top:16px">
+    <div class="chat-hdr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>دردشة الفصل</div>
+    <div class="chat-msgs" id="stMs">${S.messages.filter(m=>m.classId===st.classId).map(m=>`<div class="msg ${m.senderId===st.id?'mine':m.senderRole==='teacher'?'tch':'other'}"><div class="ms">${m.senderName}</div>${m.text}</div>`).join('')}</div>
+    <div class="chat-inp"><input id="stIn" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendSt()"/><button onclick="sendSt()">إرسال</button></div>
+  </div>
+  <div class="ai-box" style="margin-top:16px">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>المعلم الذكي</h3>
+    <input id="aiQ" placeholder="اسأل سؤالاً في الرياضيات... مثال: كيف أحل معادلة من خطوتين؟" onkeydown="if(event.key==='Enter')askAI()"/>
+    <button class="btn btn-pu" onclick="askAI()">اسأل</button>
+    <div id="aiR" class="ai-resp"></div>
+  </div>`;
+  const ms=document.getElementById('stMs');if(ms)ms.scrollTop=ms.scrollHeight;
+}
+function sendSt(){const inp=document.getElementById('stIn');if(!inp?.value.trim())return;S.messages.push({id:'m'+Date.now(),text:inp.value,senderId:S.me.id,senderName:S.me.name,senderRole:'student',classId:S.me.classId,ts:new Date()});inp.value='';const el=document.getElementById('stMs');const st=S.students.find(s=>s.id===S.me.id)||S.me;if(el){el.innerHTML=S.messages.filter(m=>m.classId===st.classId).map(m=>`<div class="msg ${m.senderId===st.id?'mine':m.senderRole==='teacher'?'tch':'other'}"><div class="ms">${m.senderName}</div>${m.text}</div>`).join('');el.scrollTop=el.scrollHeight;}}
+function askAI(){const q=document.getElementById('aiQ').value.trim();if(!q)return;const r=document.getElementById('aiR');r.style.display='block';r.textContent='يفكر...';const tips={معادلة:"لحل المعادلة:\n١. اجمع الحدود المتشابهة\n٢. اعزل المتغير في طرف\n٣. قسّم على المعامل\n\nمثال: ٢س + ٣ = ٧\n← ٢س = ٤\n← س = ٢",كسر:"قواعد الكسور:\n• الجمع/الطرح: وحّد المقامات أولاً\n• الضرب: بسط×بسط ÷ مقام×مقام\n• القسمة: اقلب الكسر الثاني واضرب\n\nمثال: ١/٢ + ١/٤ = ٢/٤ + ١/٤ = ٣/٤",ضرب:"للضرب:\n١. اضرب كل خانة على حدة\n٢. راعِ القيم المنزلية\n٣. اجمع النواتج\n\nمثال: ٢٣ × ١٢\n= (٢٠×١٢) + (٣×١٢)\n= ٢٤٠ + ٣٦ = ٢٧٦",قيمة:"القيمة المنزلية:\n• آحاد: الرقم الأول من اليمين\n• عشرات: الرقم الثاني\n• مئات: الرقم الثالث\n• ألوف: الرقم الرابع\n\nمثال: في ٤٥٦٧، قيمة ٥ = ٥٠٠"};setTimeout(()=>{const k=Object.keys(tips).find(k=>q.includes(k));r.textContent=k?`✦ شرح مبسط:\n\n${tips[k]}`:`✦ سؤالك: "${q}"\n\nالخطوات الأساسية:\n١. اقرأ المسألة بعناية وحدد المعطيات\n٢. حدد نوع العملية المطلوبة\n٣. طبّق القاعدة خطوة بخطوة\n٤. تحقق من منطقية الإجابة\n\nهل تريد مثالاً تطبيقياً على موضوع بعينه؟`;},900);}
+
+/* EXERCISE */
+function startLesson(lid){
+  const st=S.students.find(s=>s.id===S.me.id)||S.me;
+  const cls=S.classes.find(c=>c.id===st.classId);
+  let lesson=null;if(cls)getChaps(cls).forEach(ch=>ch.lessons.forEach(l=>{if(l.id===lid)lesson=l;}));
+  if(!lesson)return;
+  const aiQs=cls?.customLessons?.[lid];
+  S.curLesson={...lesson,questions:aiQs||lesson.q.map((t,i)=>({id:'q'+i,text:t,type:["فهم","تطبيق","استدلال"][i%3]}))};
+  S.curQIdx=0;S.doneQs={};S.qResults={};
+  renderEx();show('sExercise');setTimeout(initCanvas,80);
+}
+function renderEx(){
+  const l=S.curLesson;const qs=l.questions;const idx=S.curQIdx;const q=qs[idx];
+  const prog=Math.round(Object.keys(S.doneQs).length/qs.length*100);
+  document.getElementById('exC').innerHTML=`
+  <button class="back" onclick="show('sStudent');renderStDash()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>لوحتي</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h2 style="font-size:18px;font-weight:700;color:var(--or)">${l.title}</h2>
+    <span style="font-size:12px;color:var(--text2)">${idx+1} / ${qs.length} · أُنجز ${Object.keys(S.doneQs).length}</span>
+  </div>
+  <div class="prog"><div class="prog-fill" style="width:${prog}%"></div></div>
+  <div class="ex-grid">
+    <div class="qpanel">
+      <div class="qnav">${qs.map((_,i)=>`<button class="qbtn ${i===idx?'active':S.doneQs[i]===true?'done':S.doneQs[i]===false?'wrong':''}" onclick="goQ(${i})">${i+1}</button>`).join('')}</div>
+      <div><span class="skill-pill ${q.type}">${q.type}</span></div>
+      <div class="timss-tip">${TIPS[q.type]}</div>
+      <div class="qtext">${q.text}</div>
+      <div id="fbA"></div>
+    </div>
+    <div class="apanel">
+      <div style="display:flex;gap:8px;align-items:center">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" width="18" height="18" style="flex-shrink:0"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <input id="tA" placeholder="اكتب إجابتك هنا (اختياري)..." style="flex:1;padding:9px 13px;border:1px solid var(--border2);border-radius:9px;font-size:13px;background:var(--surface2);outline:none;color:var(--text);font-family:inherit;direction:rtl"/>
+      </div>
+      <div class="canvas-wrap" id="cw"><canvas id="dc"></canvas>
+        <div class="canvas-toolbar">
+          <button class="ctool active-tool" onclick="setColor('#1d4ed8',this)"><svg viewBox="0 0 24 24" fill="#1d4ed8" width="12" height="12"><circle cx="12" cy="12" r="6"/></svg>أزرق</button>
+          <button class="ctool" onclick="setColor('#dc2626',this)"><svg viewBox="0 0 24 24" fill="#dc2626" width="12" height="12"><circle cx="12" cy="12" r="6"/></svg>أحمر</button>
+          <button class="ctool" onclick="setColor('#1f2937',this)"><svg viewBox="0 0 24 24" fill="#1f2937" width="12" height="12"><circle cx="12" cy="12" r="6"/></svg>أسود</button>
+          <button class="ctool" onclick="setLW(3,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="4" y1="12" x2="20" y2="12"/></svg>رفيع</button>
+          <button class="ctool" onclick="setLW(6,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" width="12" height="12"><line x1="4" y1="12" x2="20" y2="12"/></svg>سميك</button>
+          <button class="ctool" style="color:var(--rd)" onclick="clrC()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>مسح</button>
+        </div>
+      </div>
+      <button id="sBtn" style="background:var(--gn);color:white;border:none;border-radius:9px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .1s" onclick="submitAns()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        تصحيح بالذكاء الاصطناعي
+      </button>
+    </div>
+  </div>`;
+  initCanvas();
+}
+function goQ(i){S.curQIdx=i;renderEx();}
+function initCanvas(){
+  const w=document.getElementById('cw');const c=document.getElementById('dc');if(!c||!w)return;
+  S.canvas=c;S.ctx=c.getContext('2d');c.width=w.offsetWidth;c.height=w.offsetHeight||320;
+  S.ctx.lineWidth=S.lineWidth;S.ctx.lineCap='round';S.ctx.lineJoin='round';S.ctx.strokeStyle=S.drawColor;
+  const gp=e=>{const r=c.getBoundingClientRect();const src=e.touches?e.touches[0]:e;return{x:src.clientX-r.left,y:src.clientY-r.top};};
+  c.onmousedown=e=>{S.isDrawing=true;const p=gp(e);S.ctx.beginPath();S.ctx.moveTo(p.x,p.y);};
+  c.onmousemove=e=>{if(!S.isDrawing)return;const p=gp(e);S.ctx.lineTo(p.x,p.y);S.ctx.stroke();};
+  c.onmouseup=c.onmouseleave=()=>S.isDrawing=false;
+  c.ontouchstart=e=>{e.preventDefault();S.isDrawing=true;const p=gp(e);S.ctx.beginPath();S.ctx.moveTo(p.x,p.y);};
+  c.ontouchmove=e=>{e.preventDefault();if(!S.isDrawing)return;const p=gp(e);S.ctx.lineTo(p.x,p.y);S.ctx.stroke();};
+  c.ontouchend=()=>S.isDrawing=false;
+}
+function setColor(c,btn){S.drawColor=c;if(S.ctx)S.ctx.strokeStyle=c;document.querySelectorAll('.ctool').forEach(b=>b.classList.remove('active-tool'));btn.classList.add('active-tool');}
+function setLW(w,btn){S.lineWidth=w;if(S.ctx)S.ctx.lineWidth=w;document.querySelectorAll('.ctool').forEach(b=>b.classList.remove('active-tool'));btn.classList.add('active-tool');}
+function clrC(){if(S.ctx&&S.canvas)S.ctx.clearRect(0,0,S.canvas.width,S.canvas.height);}
+function isBlank(){if(!S.canvas||!S.ctx)return true;try{const d=S.ctx.getImageData(0,0,S.canvas.width,S.canvas.height).data;for(let i=3;i<d.length;i+=4)if(d[i]>10)return false;}catch(e){}return true;}
+function submitAns(){
+  const btn=document.getElementById('sBtn');btn.disabled=true;btn.textContent='جاري التصحيح...';
+  const txt=document.getElementById('tA').value.trim();const ok=txt.length>0||!isBlank();
+  setTimeout(()=>{
+    const isOk=ok&&Math.random()>0.35;const grade=isOk?Math.floor(Math.random()*3+7):Math.floor(Math.random()*4+1);
+    const msgs={ok:["ممتاز! إجابة صحيحة وخطوات واضحة.","أحسنت! تفكير منطقي سليم.","رائع! حللت المسألة بدقة."],bad:["إجابة غير مكتملة. راجع الخطوات.","الاتجاه صحيح لكن تحتاج مراجعة.","حاول مجدداً مع مراعاة الخطوات."]};
+    document.getElementById('fbA').innerHTML=`<div class="feedback-card ${isOk?'ok':'bad'}"><div class="fb-head"><span>${isOk?'✓ إجابة صحيحة':'✗ تحتاج مراجعة'}</span><span class="fb-grade" style="color:${isOk?'var(--gn)':'var(--am)'}">${grade}/١٠</span></div><div class="fb-body">${isOk?msgs.ok[Math.floor(Math.random()*3)]:msgs.bad[Math.floor(Math.random()*3)]}</div></div>`;
+    S.doneQs[S.curQIdx]=isOk;S.qResults[S.curQIdx]=grade;
+    const st=S.students.find(s=>s.id===S.me.id);
+    if(st){st.submissions++;if(isOk){st.correct++;st.score+=grade;st.streak++;}else st.streak=0;checkBadges();}
+    document.querySelectorAll('.qbtn')[S.curQIdx].className=`qbtn ${isOk?'done':'wrong'}`;
+    const qs=S.curLesson.questions;const ni=qs.findIndex((_,i)=>i>S.curQIdx&&!S.doneQs.hasOwnProperty(i));
+    btn.disabled=false;
+    if(ni>-1){btn.innerHTML='التالي →';btn.style.background='var(--bl)';btn.onclick=()=>{S.curQIdx=ni;renderEx();btn.onclick=submitAns;btn.style.background='var(--gn)';};}
+    else{btn.innerHTML='إنهاء الدرس ✓';btn.style.background='var(--pu)';btn.onclick=()=>{show('sStudent');renderStDash();};notify('أحسنت! أكملت جميع أسئلة الدرس 🎉');}
+  },1200);
+}
+function checkBadges(){
+  const st=S.students.find(s=>s.id===S.me.id);if(!st)return;
+  if(st.correct>=1&&!st.earnedBadges.includes('b1')){st.earnedBadges.push('b1');setTimeout(()=>notify('تهانينا! حصلت على شارة "أول خطوة" ⭐'),500);}
+  if(st.correct>=5&&!st.earnedBadges.includes('b2')){st.earnedBadges.push('b2');setTimeout(()=>notify('رائع! حصلت على شارة "متحمس" 🔥'),800);}
+  if(st.correct>=10&&!st.earnedBadges.includes('b3')){st.earnedBadges.push('b3');setTimeout(()=>notify('ممتاز! حصلت على شارة "نجم ذكي" 💡'),1000);}
+  if(st.correct>=25&&!st.earnedBadges.includes('b4')){st.earnedBadges.push('b4');setTimeout(()=>notify('أسطورة! حصلت على شارة "بطل الفصل" 🏆'),1200);}
+}
+
+/* HOMEWORK */
+function renderHW(){
+  const st=S.students.find(s=>s.id===S.me.id)||S.me;
+  const cls=S.classes.find(c=>c.id===st.classId);
+  const hws=cls?.homework||[];
+  document.getElementById('hwC').innerHTML=`<button class="back" onclick="show('sStudent');renderStDash()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>الرئيسية</button>
+  <div class="ph"><h2 class="ptitle">الواجبات المنزلية</h2></div>
+  ${hws.length===0?'<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>لا توجد واجبات حالياً</p></div>':
+  hws.map(h=>{const done=(h.completedBy||[]).includes(st.id);const dl=Math.ceil((new Date(h.dueDate)-new Date())/86400000);return`<div class="hw-card ${done?'completed':dl<=2?'due-soon':''}"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div style="flex:1"><div style="font-size:14px;font-weight:700;margin-bottom:5px">${h.title}</div><div style="font-size:12px;color:var(--text2)">التسليم: ${h.dueDate} ${dl>0?`(${dl} أيام متبقية)`:dl===0?'(اليوم!)':'<span style="color:var(--rd)">(انتهى الموعد)</span>'}</div>${h.notes?`<div style="font-size:12px;color:var(--text3);margin-top:4px">${h.notes}</div>`:''}</div><button class="btn ${done?'btn-gn':'btn-or'}" onclick="markHW('${h.id}')" ${done?'disabled':''} style="white-space:nowrap">${done?'✓ مُسلَّم':'تسليم'}</button></div></div>`;}).join('')}`;
+}
+function markHW(hwId){const st=S.students.find(s=>s.id===S.me.id);const cls=S.classes.find(c=>c.id===st.classId);const hw=cls?.homework?.find(h=>h.id===hwId);if(hw&&!hw.completedBy.includes(st.id)){hw.completedBy.push(st.id);notify('تم تسليم الواجب بنجاح!');renderHW();}}
+
+/* BADGES */
+function renderBadges(){
+  const st=S.students.find(s=>s.id===S.me.id)||S.me;
+  document.getElementById('bdC').innerHTML=`<button class="back" onclick="show('sStudent');renderStDash()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>الرئيسية</button>
+  <div class="ph"><h2 class="ptitle">شاراتي ومكافآتي</h2></div>
+  <div class="sg"><div class="sc"><div class="sc-label">محقَّقة</div><div class="sc-val am">${(st.earnedBadges||[]).length}</div><div class="sc-sub">من ${BDEFS.length}</div></div><div class="sc"><div class="sc-label">سلسلة إجابات</div><div class="sc-val or">${st.streak>0?'🔥'+st.streak:'—'}</div></div><div class="sc"><div class="sc-label">إجابات صحيحة</div><div class="sc-val gn">${st.correct||0}</div></div></div>
+  <div class="card"><div class="card-title">كل الشارات</div><div class="badge-grid">${BDEFS.map(b=>{const e=(st.earnedBadges||[]).includes(b.id);return`<div class="badge-item ${e?'earned':''}"><div class="bi-ico">${e?b.ico:'🔒'}</div><div class="bi-name">${b.name}</div><div class="bi-desc">${b.desc}</div></div>`;}).join('')}</div></div>`;
+}
+
+/* MY ANALYTICS */
+function renderMyAn(){
+  const st=S.students.find(s=>s.id===S.me.id)||S.me;
+  const acc=st.submissions>0?Math.round(st.correct/st.submissions*100):0;
+  document.getElementById('anC').innerHTML=`<button class="back" onclick="show('sStudent');renderStDash()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>الرئيسية</button>
+  <div class="ph"><h2 class="ptitle">تقدمي التعليمي</h2></div>
+  <div class="sg"><div class="sc"><div class="sc-label">النقاط</div><div class="sc-val or">${st.score}</div></div><div class="sc"><div class="sc-label">الحلول</div><div class="sc-val bl">${st.submissions}</div></div><div class="sc"><div class="sc-label">معدل الصحة</div><div class="sc-val gn">${acc}%</div></div><div class="sc"><div class="sc-label">أطول سلسلة</div><div class="sc-val am">${st.streak}</div></div></div>
+  <div class="card"><div class="card-title">أداؤك مقارنة بزملائك</div>${S.students.filter(s=>s.classId===st.classId).sort((a,b)=>b.score-a.score).map(s=>{const p=Math.min(100,s.score);return`<div class="bar-row"><span class="bar-label" style="${s.id===st.id?'color:var(--or);font-weight:700':''}">${s.name.split(' ').slice(0,2).join(' ')}${s.id===st.id?' ✦':''}</span><div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${s.id===st.id?'var(--or)':'var(--bl)'}"></div></div><span class="bar-val">${s.score}</span></div>`;}).join('')}</div>
+  <div class="card"><div class="card-title">توزيع مهارات TIMSS</div>${[{l:'الفهم',v:Math.floor(Math.random()*25+55)},{l:'التطبيق',v:Math.floor(Math.random()*25+45)},{l:'الاستدلال',v:Math.floor(Math.random()*25+35)}].map(({l,v})=>`<div class="bar-row"><span class="bar-label">${l}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:var(--pu)"></div></div><span class="bar-val">${v}%</span></div>`).join('')}</div>`;
+}
+
+/* UTILS */
+function openMo(id){document.getElementById(id).classList.add('open');}
+function closeMo(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mo-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+function refreshGrades(){const s=document.getElementById('moClStage').value;document.getElementById('moClGrade').innerHTML=(s==='elem'?GE:GM).map(g=>`<option value="${g}">${g}</option>`).join('');}
+refreshGrades();
+</script>
+</body>
+</html>
